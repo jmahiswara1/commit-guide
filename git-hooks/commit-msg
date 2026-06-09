@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# commit-msg hook — validates that the commit message follows: type: short desc
+#
+# Install (from your repo root):
+#   cp git-hooks/commit-msg .git/hooks/commit-msg
+#   chmod +x .git/hooks/commit-msg
+#
+# Or point Git at a shared hooks dir:
+#   git config core.hooksPath git-hooks
+
+msg_file="$1"
+# First non-comment, non-empty line = the subject line.
+subject=$(grep -v '^#' "$msg_file" | sed '/^[[:space:]]*$/d' | head -n1)
+
+# Allowed types, optional (scope) and optional ! for breaking changes.
+pattern='^(feat|fix|docs|style|refactor|perf|test|chore|build|ci|revert)(\([a-z0-9 ._-]+\))?!?: .+'
+
+if printf '%s' "$subject" | grep -Eq "$pattern"; then
+  # Warn (don't block) if the subject is too long.
+  len=$(printf '%s' "$subject" | wc -c)
+  if [ "$len" -gt 72 ]; then
+    printf '\033[33m⚠  Commit subject is %s chars (recommended <= 72).\033[0m\n' "$len"
+  fi
+  exit 0
+fi
+
+printf '\033[31m✗ Invalid commit message.\033[0m\n\n'
+printf '   Required format: \033[1mtype: short desc\033[0m\n'
+printf '   Allowed types:   feat, fix, docs, style, refactor, perf,\n'
+printf '                    test, chore, build, ci, revert\n\n'
+printf '   Your subject:    %s\n\n' "$subject"
+printf '   Example:         feat: add contact form\n'
+exit 1

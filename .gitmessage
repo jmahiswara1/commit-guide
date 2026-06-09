@@ -1,0 +1,24 @@
+# type: short desc   <-- max ~50 chars, imperative, lowercase, no period
+#
+# --- Body (optional) -------------------------------------------------
+# Explain WHY this change was made (wrap lines at ~72 chars).
+#
+#
+# --- Footer (optional) -----------------------------------------------
+# BREAKING CHANGE: describe what breaks
+# Refs: #123
+#
+# --- Allowed types ---------------------------------------------------
+# feat     a new feature
+# fix      a bug fix
+# docs     documentation only
+# style    formatting / visual, no logic change
+# refactor code change without behavior change
+# perf     performance improvement
+# test     add or fix tests
+# chore    maintenance (deps, config)
+# build    build system or dependencies
+# ci       CI/CD configuration
+# revert   revert a previous commit
+#
+# Lines starting with '#' are ignored by Git.
